@@ -1,0 +1,46 @@
+/* Import des styles de base Tailwind via postcss-import */
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+/* Import des styles globaux personnalisés */
+@import './styles/global.css';
+
+/* Styles de base */
+@layer base {
+  body {
+    @apply font-body text-ink bg-paper;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-semibold leading-tight tracking-tight;
+  }
+  
+  h1 { @apply text-4xl md:text-5xl lg:text-6xl; }
+  h2 { @apply text-3xl md:text-4xl lg:text-5xl; }
+  h3 { @apply text-2xl md:text-3xl; }
+  h4 { @apply text-xl md:text-2xl; }
+  
+  .cursive {
+    @apply font-cursive font-normal text-2xl md:text-3xl leading-snug;
+  }
+}
+
+/* Composants personnalisés */
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-md font-medium transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gold-500;
+  }
+  
+  .btn-primary {
+    @apply bg-gold-500 text-white hover:bg-gold-600 focus:ring-gold-500;
+  }
+  
+  .btn-outline {
+    @apply border border-gold-500 text-gold-600 hover:bg-gold-50 focus:ring-gold-500;
+  }
+  
+  .container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+}

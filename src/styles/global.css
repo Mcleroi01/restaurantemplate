@@ -1,0 +1,163 @@
+/* Polices et couleurs */
+:root {
+  --gold: #c5a47e;
+  --dark: #1a1a1a;
+  --paper: #f5f2e9;
+  --ink: #2a2118;
+  
+  --font-display: 'Playfair Display', serif;
+  --font-cursive: 'Great Vibes', cursive;
+  --font-body: 'Cormorant Garamond', serif;
+}
+
+/* Styles de base */
+body, html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  position: relative;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.6;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Empêcher le défilement du body */
+body.no-scroll {
+  overflow: hidden;
+  position: fixed;
+  width: 100%;
+}
+
+/* Barre de défilement personnalisée */
+/* Pour WebKit (Chrome, Safari, Edge) */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--paper);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-radius: 10px;
+  border: 2px solid var(--paper);
+  background-clip: padding-box;
+  transition: background-color 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--dark);
+}
+
+/* Pour Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) var(--paper);
+}
+
+/* Pour les navigateurs basés sur WebKit avec support de la propriété standard */
+@supports (scrollbar-color: auto) {
+  * {
+    scrollbar-color: var(--gold) var(--paper);
+    scrollbar-width: thin;
+  }
+}
+
+/* Amélioration du défilement pour une expérience plus fluide */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 2rem;
+}
+
+/* Titres */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+h1 { font-size: 3.5rem; }
+h2 { font-size: 2.5rem; }
+h3 { font-size: 2rem; }
+
+/* Éléments de style */
+.cursive {
+  font-family: var(--font-cursive);
+  font-weight: 400;
+  font-size: 1.5em;
+  line-height: 1.2;
+}
+
+/* Effet de surlignage */
+.highlight {
+  position: relative;
+  z-index: 1;
+}
+
+.highlight::after {
+  content: '';
+  position: absolute;
+  bottom: 0.1em;
+  left: -0.1em;
+  right: -0.1em;
+  height: 0.4em;
+  background: var(--gold);
+  opacity: 0.3;
+  z-index: -1;
+  transform: rotate(-1deg);
+  transition: all 0.3s ease;
+}
+
+/* Animation d'apparition */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+/* Animation de brillance pour les cartes */
+@keyframes shine {
+  100% {
+    left: 200%;
+  }
+}
+
+/* Animation de pulsation pour les boutons */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* Animation de flottement */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Animation de rotation */
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
